@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel Administrador - Boletín Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo-container">
+      <img src="recusros/user.png" class="nav-logo" alt="Admin">
+    </div>
+    <span id="user-name-admin" class="nav-title">Administrador</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="https://secundario.aulasdigitales.tdf.gob.ar/my/" target="_blank" class="nav-btn">AULAS DIGITALES</a>
+    <button id="logout-btn-admin" class="nav-btn logout-btn">CERRAR SESIÓN</button>
+  </nav>
+</header>
+
+<main class="prof-main admin-dashboard">
+
+  <aside class="prof-sidebar">
+    <nav class="prof-menu">
+      <button class="prof-menu-btn active" data-section="admin-usuarios">Gestionar Usuarios</button>
+      <button class="prof-menu-btn" data-section="admin-boletines">Editar Boletines</button>
+      <button class="prof-menu-btn" data-section="admin-mis-datos">Mis Datos</button>
+    </nav>
+  </aside>
+
+  <section class="prof-content">
+
+    <div id="admin-usuarios" class="prof-section active">
+      <h3>Gestionar Usuarios</h3>
+      
+      <div class="admin-usuarios-layout">
+        
+        <div class="admin-card">
+          <h4>Lista de Usuarios</h4>
+          <div class="search-header">
+            <input id="admin-buscar-usuario" placeholder="Buscar por nombre o email...">
+          </div>
+          <div id="admin-user-list" style="margin-top:10px;"></div>
+          <button id="btn-nuevo-usuario" class="save-btn" style="margin-top: 10px;">Crear usuario</button>
+        </div>
+
+        <div class="admin-card">
+          <h4>Editar/Crear Usuario</h4>
+          <form id="admin-user-form" onsubmit="return false;">
+            <label>Nombre:</label>
+            <input id="admin-nombre">
+            <label>Email:</label>
+            <input id="admin-email">
+            <label>Contraseña:</label>
+            <input id="admin-password">
+            <label>Rol:</label>
+            <select id="admin-rol">
+              <option value="alumno">Alumno</option>
+              <option value="profesor">Profesor</option>
+              <option value="admin">Administrador</option>
+            </select>
+            <div style="margin-top:10px;">
+              <button id="admin-guardar" class="save-btn">Guardar usuario</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-boletines" class="prof-section">
+      <h3>Boletín del usuario</h3>
+      <p class="muted">
+        Para ver o editar un boletín, búscalo primero en "Gestionar Usuarios" y haz clic en el botón "Boletín".
+      </p>
+
+      <div class="admin-card" style="margin-top:12px;">
+        <div style="margin-bottom:8px;">
+          <button id="admin-guardar-boletin" class="save-btn">Guardar boletín</button>
+        </div>
+        <div class="boletin-container">
+          <table id="admin-boletin-excel">
+            <thead>
+              <tr>
+                <th>Materia</th>
+                <th>1er Inf</th>
+                <th>2do Inf</th>
+                <th>1er Cuat</th>
+                <th>1er Inf 2C</th>
+                <th>2do Inf 2C</th>
+                <th>2do Cuat</th>
+                <th>Rec Dic</th>
+                <th>Rec Feb</th>
+                <th>Nota Final</th>
+              </tr>
+            </thead>
+            <tbody id="admin-boletin-body">
+              <tr><td colspan="10">Selecciona un usuario para ver su boletín.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-mis-datos" class="prof-section">
+      <h3>Mis Datos</h3>
+      <p>Aquí puedes editar tu información personal.</p>
+      
+      <form class="datos-form" onsubmit="return false;">
+        <label>Nombre completo:</label>
+        <input type="text" id="admin-nombre-usuario" placeholder="Ej: Administrador">
+
+        <label>Correo electrónico:</label>
+        <input type="email" id="admin-correo-usuario" placeholder="Ej: admin@colegio.edu">
+
+        <label>Contraseña:</label>
+        <input type="password" id="admin-clave-usuario" placeholder="********">
+
+        <button type="button" id="admin-guardar-datos" class="save-btn">Guardar cambios</button>
+      </form>
+    </div>
+
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

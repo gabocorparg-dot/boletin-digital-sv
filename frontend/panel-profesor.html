@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel Profesor - Boletín Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo-container">
+      <img src="recusros/user.png" class="nav-logo" alt="Profesor">
+    </div>
+    <span id="user-name-prof" class="nav-title">Profesor</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="https://secundario.aulasdigitales.tdf.gob.ar/my/" target="_blank" class="nav-btn">AULAS DIGITALES</a>
+    <button id="logout-btn-prof" class="nav-btn logout-btn">CERRAR SESIÓN</button>
+  </nav>
+</header>
+
+<main class="prof-main">
+
+  <aside class="prof-sidebar">
+    <nav class="prof-menu">
+      <button class="prof-menu-btn active" data-section="buscar">Buscar Alumno</button>
+      <button class="prof-menu-btn" data-section="boletin">Boletín del Alumno</button>
+      <button class="prof-menu-btn" data-section="mis-datos">👤 Mis Datos</button>
+    </nav>
+  </aside>
+
+  <section class="prof-content">
+    <div id="buscar" class="prof-section active">
+      <div class="search-header">
+        <input id="buscar-alumno" placeholder="Buscar alumno por nombre o email..." />
+      </div>
+      <div id="lista-alumnos" class="lista-alumnos"></div>
+    </div>
+
+    <div id="boletin" class="prof-section">
+      <h3 id="prof-alumno-nombre">Seleccione un alumno</h3>
+      <div class="actions-row">
+        <button id="guardar-boletin-prof" class="save-btn">Guardar notas</button>
+      </div>
+      <div class="boletin-container">
+        <table id="prof-boletin-excel">
+          <thead>
+            <tr>
+              <th>Materia</th>
+              <th>1er Inf</th>
+              <th>2do Inf</th>
+              <th>1er Cuat</th>
+              <th>1er Inf 2C</th>
+              <th>2do Inf 2C</th>
+              <th>2do Cuat</th>
+              <th>Rec Dic</th>
+              <th>Rec Feb</th>
+              <th>Nota Final</th>
+            </tr>
+          </thead>
+          <tbody id="prof-boletin-body"></tbody>
+        </table>
+      </div>
+    </div>
+    
+    <div id="mis-datos" class="prof-section">
+      <h3>Mis Datos</h3>
+      <p>Aquí puedes editar tu información personal.</p>
+      <form class="datos-form" onsubmit="return false;">
+        <label>Nombre completo:</label>
+        <input type="text" id="prof-nombre-usuario" placeholder="Ej: Profesor Juan">
+
+        <label>Correo electrónico:</label>
+        <input type="email" id="prof-correo-usuario" placeholder="Ej: profe@colegio.edu">
+
+        <label>Contraseña:</label>
+        <input type="password" id="prof-clave-usuario" placeholder="********">
+
+        <button type="button" id="prof-guardar-datos" class="save-btn">Guardar cambios</button>
+      </form>
+    </div>
+
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

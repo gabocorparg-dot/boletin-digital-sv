@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel del Alumno - Boletín Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="panel-alumno-bg">
+
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo-container">
+        <img src="recusros/user.png" alt="Usuario" class="nav-logo">
+      </div>
+      <span id="user-name" class="nav-title">Alumno</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="https://secundario.aulasdigitales.tdf.gob.ar/my/" target="_blank" class="nav-btn">AULAS DIGITALES</a>
+
+      <button class="nav-tab nav-btn" data-tab="boletin">🧾 Boletín</button>
+      <button class="nav-tab nav-btn" data-tab="datos">👤 Mis Datos</button>
+
+      <button id="logout-btn" class="nav-btn logout-btn">CERRAR SESIÓN</button>
+    </nav>
+  </header>
+
+  <main class="panel-alumno">
+    <div id="boletin" class="tab-content active">
+      <h2>Boletín Digital</h2>
+      
+      <div style="margin-bottom:10px;">
+        <button id="exportar-pdf-alumno" class="save-btn">Exportar en PDF</button>
+      </div>
+      <div class="boletin-container">
+        <table id="boletin-excel">
+          <thead>
+            <tr>
+              <th>Materia</th>
+              <th>1er Informe</th>
+              <th>2do Informe</th>
+              <th>1er Cuatrimestre</th>
+              <th>1er Informe 2do Cuatrimestre</th>
+              <th>2do Informe 2do Cuatrimestre</th>
+              <th>2do Cuatrimestre</th>
+              <th>Rec Dic</th>
+              <th>Rec Feb</th>
+              <th>Nota Final</th>
+            </tr>
+          </thead>
+          <tbody id="boletin-body">
+            </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="datos" class="tab-content">
+      <h2>Mis Datos</h2>
+      <form class="datos-form" onsubmit="return false;">
+        <label>Nombre completo:</label>
+        <input type="text" id="nombre-usuario" placeholder="Ej: María Pérez">
+
+        <label>Correo electrónico:</label>
+        <input type="email" id="correo-usuario" placeholder="Ej: maria@colegio.edu">
+
+        <label>Contraseña:</label>
+        <input type="password" id="clave-usuario" placeholder="********">
+
+        <button type="button" id="guardar-datos" class="save-btn">Guardar cambios</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
